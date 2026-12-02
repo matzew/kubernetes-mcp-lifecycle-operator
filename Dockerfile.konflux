@@ -11,11 +11,11 @@ ENV GOEXPERIMENT=strictfipsruntime
 ENV GOTOOLCHAIN=local
 RUN make -f Makefile-ocp.mk build-ocp GO_BUILD_ENV="GOOS=${TARGETOS:-linux} GOARCH=${TARGETARCH}"
 
-FROM --platform=$TARGETPLATFORM registry.access.redhat.com/ubi9/ubi-minimal@sha256:6b3eee1cd23c2a045648e963546a733110a5d53f190bce03157eff172d633892 AS crypto-policy
+FROM --platform=$TARGETPLATFORM registry.access.redhat.com/ubi9/ubi-minimal@sha256:8f9823218c47955ba8bb32eb9840a3c0ee5c95a026f301cc96d041afa9fec411 AS crypto-policy
 RUN microdnf install -y crypto-policies-scripts && \
     update-crypto-policies --set DEFAULT:PQ --no-reload
 
-FROM --platform=$TARGETPLATFORM registry.access.redhat.com/ubi9/ubi-minimal@sha256:6b3eee1cd23c2a045648e963546a733110a5d53f190bce03157eff172d633892
+FROM --platform=$TARGETPLATFORM registry.access.redhat.com/ubi9/ubi-minimal@sha256:8f9823218c47955ba8bb32eb9840a3c0ee5c95a026f301cc96d041afa9fec411
 COPY --from=crypto-policy /etc/crypto-policies /etc/crypto-policies
 WORKDIR /
 COPY --from=builder /workspace/manager .
